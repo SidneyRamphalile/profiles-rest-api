@@ -20,7 +20,19 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'nzpa5&73pce-xv5y%*ud2*+i3_4lxs^x9jjzkt++ke@43))2$5'
+# The key is never committed to git. It comes from the DJANGO_SECRET_KEY
+# environment variable or, if that isn't set, from a local file that git
+# ignores. That file is created with a random key the first time Django runs.
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    from django.core.management.utils import get_random_secret_key
+
+    _secret_key_file = os.path.join(BASE_DIR, '.django_secret_key')
+    if not os.path.exists(_secret_key_file):
+        with open(_secret_key_file, 'w') as f:
+            f.write(get_random_secret_key())
+    with open(_secret_key_file) as f:
+        SECRET_KEY = f.read().strip()
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True

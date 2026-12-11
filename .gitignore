@@ -135,3 +135,6 @@ dmypy.json
 # End of https://www.gitignore.io/api/python,vagrant
 eb-package.zip
 static/
+### Django ###
+# Local secret key file created by settings.py; never commit it
+.django_secret_key
